@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -69,7 +70,7 @@
             </p>
 
             <button id="ouvrir-questionnaire" type="button">
-                LAISSER MA TRACE
+                RÉPONDRE À LA BOUTEILLE
             </button>
 
         </div>
@@ -82,12 +83,20 @@
 
         <div class="questionnaire-contenu">
 
-            <h2>Votre trace dans la bouteille</h2>
+            <p>UNE BOUTEILLE À LA MER DE</p>
+
+            <h2>Lyze Beyer</h2>
+
+            <h3>Une bouteille vous est parvenue…</h3>
+
+            <p>
+                À votre tour d'y glisser quelques mots.
+            </p>
 
             <form id="formulaire-trace">
 
                 <label for="prenom">
-                    Votre prénom ou pseudo
+                    Votre nom de voyageur
                 </label>
 
                 <input
@@ -95,28 +104,48 @@
                     id="prenom"
                     name="prenom"
                     maxlength="80"
+                    placeholder="Un prénom, un surnom…"
                     required
                 >
 
                 <label for="temoignage">
-                    Votre témoignage de l’expérience
+                    Votre réponse à la bouteille
                 </label>
 
                 <textarea
                     id="temoignage"
                     name="temoignage"
-                    rows="5"
+                    rows="3"
+                    placeholder="Un mot, une pensée, quelques lignes…"
                     required
                 ></textarea>
 
+                <p>Quelques mots suffisent.</p>
+
+                <h3>
+                    Et si notre correspondance continuait ?
+                </h3>
+
+                <p>
+                    Je vous invite à rejoindre les
+                    <strong>Pléiadiens</strong>
+                    et à recevoir
+                    <em>Les Lettres à Lyze</em>,
+                    ma correspondance autour de l'album
+                    <em>Les Pléiades</em> :
+                    histoires de chansons, avant-premières
+                    et nouvelles musicales.
+                </p>
+
                 <label for="email">
-                    Votre adresse email (facultatif)
+                    Votre adresse e-mail (facultatif)
                 </label>
 
                 <input
                     type="email"
                     id="email"
                     name="email"
+                    placeholder="Votre adresse e-mail…"
                 >
 
                 <label>
@@ -125,18 +154,22 @@
                         id="newsletter"
                         name="newsletter"
                     >
-                    Je souhaite recevoir par email les actualités
-                    musicales de Lyze Beyer, notamment ses prochaines sorties.
+                    Oui, je souhaite recevoir
+                    Les Lettres à Lyze et les actualités
+                    musicales de Lyze Beyer.
                 </label>
 
                 <p>
-                    Votre témoignage sera recueilli dans le cadre
-                    du projet Le Marchand de sable.
-                    L'inscription aux actualités musicales est facultative.
+                    Votre réponse sera recueillie dans le
+                    cadre du projet Le Marchand de sable.
+                    L'inscription à la correspondance
+                    est facultative.
+                    Vous pourrez vous désinscrire
+                    à tout moment.
                 </p>
 
                 <button type="submit">
-                    ENVOYER MA TRACE
+                    CONFIER MA RÉPONSE À LA BOUTEILLE
                 </button>
 
             </form>
