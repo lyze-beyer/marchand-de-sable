@@ -1,5 +1,4 @@
 
-
 const phrases = document.querySelectorAll(".phrase");
 const lune = document.querySelector(".play");
 const audio = document.querySelector("#audio");
@@ -19,6 +18,8 @@ function afficherPhrase() {
 
         const phraseActuelle = phrases[index];
 
+        const duree = index === 0 ? 3000 : 4000;
+
         phraseActuelle.classList.add("visible");
 
         setTimeout(() => {
@@ -31,9 +32,9 @@ function afficherPhrase() {
 
                 afficherPhrase();
 
-            }, 1000);
+            }, 400);
 
-        }, 3000);
+        }, duree);
 
     } else {
 
@@ -41,7 +42,7 @@ function afficherPhrase() {
 
             lune.classList.add("visible");
 
-        }, 500);
+        }, 200);
 
     }
 }
@@ -224,18 +225,3 @@ formulaireTrace.addEventListener("submit", async function (event) {
     }
 
 });
-
-     
-
-
-
-  
-            
-
-        
- 
-
-
-
-
-    
