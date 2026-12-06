@@ -20,7 +20,8 @@ body {
 
 .experience {
     height: 100vh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -38,11 +39,11 @@ body {
     transform: translate(-50%, -50%);
 
     width: calc(100% - 48px);
-    max-width: 520px;
+    max-width: 600px;
 
-    font-size: clamp(1.125rem, 3vw, 1.75rem);
+    font-size: clamp(1.375rem, 3vw, 2rem);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.45;
     letter-spacing: 0;
 
     text-align: center;
@@ -117,9 +118,14 @@ body {
 /* DEUXIÈME PHRASE */
 
 .phrase:nth-child(3) {
-    max-width: 440px;
-    font-size: clamp(1.125rem, 2.8vw, 1.5rem);
-    line-height: 1.5;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    max-width: 600px;
+    font-size: clamp(1.375rem, 2.8vw, 1.75rem);
+    line-height: 1.45;
+    text-align: center;
 }
 
 
@@ -438,13 +444,14 @@ body {
 @media (max-width: 600px) {
 
     .phrase {
-        width: calc(100% - 48px);
-        font-size: clamp(1.125rem, 4.5vw, 1.25rem);
-        line-height: 1.5;
+        width: calc(100% - 40px);
+        font-size: clamp(1.125rem, 5.6vw, 1.375rem);
+        line-height: 1.45;
     }
 
     .phrase:nth-child(3) {
-        font-size: clamp(1.125rem, 4.5vw, 1.25rem);
+        top: 25%;
+        font-size: clamp(1.125rem, 5.6vw, 1.375rem);
     }
 
     .moon {
