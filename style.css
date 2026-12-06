@@ -1,10 +1,7 @@
 
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Italianno&display=swap');
 
-/* =========================
-   RÉGLAGES GÉNÉRAUX
-   ========================= */
+/* RÉGLAGES GÉNÉRAUX */
 
 * {
     box-sizing: border-box;
@@ -32,19 +29,29 @@ body {
 }
 
 
-/* =========================
-   LES PHRASES
-   ========================= */
+/* LES PHRASES */
 
 .phrase {
     position: absolute;
-    width: 90%;
-    max-width: 1100px;
-    font-size: 4rem;
-    line-height: 1.35;
-    letter-spacing: 0.03em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: calc(100% - 48px);
+    max-width: 520px;
+
+    font-size: clamp(1.125rem, 3vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    white-space: normal;
+
     opacity: 0;
-    transition: opacity 2s ease;
+    transition: opacity 0.4s ease;
     pointer-events: none;
     z-index: 1;
 }
@@ -55,73 +62,24 @@ body {
 
 .phrase span {
     font-family: "Italianno", cursive;
-    font-size: 1.35em;
+    font-size: 1.2em;
 }
 
 
-/* =========================
-   POSITIONS DES PHRASES
-   ========================= */
+/* PREMIÈRE PHRASE */
+/* RÉVÉLATION MYSTÉRIEUSE */
 
-.phrase:nth-child(2) {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.phrase:nth-child(3) {
-    top: 30%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.phrase:nth-child(4) {
-    top: 38%;
-    left: 53%;
-    transform: translate(-50%, -50%);
-}
-
-.phrase:nth-child(5) {
-    top: 68%;
-    left: 47%;
-    transform: translate(-50%, -50%);
-}
-
-.phrase:nth-child(6) {
-    top: 65%;
-    left: 52%;
-    transform: translate(-50%, -50%);
-}
-
-
-/* =========================
-   PREMIÈRE PHRASE
-   RÉVÉLATION MYSTÉRIEUSE
-   ========================= */
-
-/*
-   Les premiers mots apparaissent.
-   Le nom "Marchand de sable" se dévoile
-   progressivement de gauche à droite.
-
-   La lumière reste fixe.
-   Aucun faisceau ne traverse l'écran.
-*/
-
-.phrase:nth-child(2) {
+.phrase:nth-child(2).visible {
     transition: opacity 0.65s ease;
 }
-
-/* Le titre */
 
 .phrase:nth-child(2) span {
     position: relative;
     display: inline-block;
+    max-width: 100%;
 
     color: #f3ead8;
     -webkit-text-fill-color: #f3ead8;
-
-    /* Lumière fixe bleu nuit et argentée */
 
     text-shadow:
         0 0 8px rgba(220, 232, 250, 0.55),
@@ -129,12 +87,8 @@ body {
         0 0 42px rgba(40, 75, 140, 0.38),
         0 0 75px rgba(14, 30, 75, 0.30);
 
-    /* Nom invisible au départ */
-
     clip-path: inset(0 100% 0 0);
 }
-
-/* Dévoilement progressif du nom */
 
 .phrase:nth-child(2).visible span {
     animation:
@@ -160,9 +114,16 @@ body {
 }
 
 
-/* =========================
-   LA LUNE
-   ========================= */
+/* DEUXIÈME PHRASE */
+
+.phrase:nth-child(3) {
+    max-width: 440px;
+    font-size: clamp(1.125rem, 2.8vw, 1.5rem);
+    line-height: 1.5;
+}
+
+
+/* LA LUNE */
 
 .play {
     position: absolute;
@@ -171,19 +132,29 @@ body {
 
     transform: translate(-50%, -50%);
 
+    width: calc(100% - 48px);
+    max-width: 500px;
+
+    text-align: center;
+
     opacity: 0;
     transition: opacity 2s ease;
+
+    pointer-events: none;
 
     z-index: 2;
 }
 
 .play.visible {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .moon {
     width: 220px;
     height: 220px;
+
+    margin: 0 auto;
 
     border-radius: 50%;
     border: 2px solid #f3ead8;
@@ -193,16 +164,24 @@ body {
         0 0 90px rgba(243,234,216,0.2);
 
     animation: respiration 7s infinite ease-in-out;
+
+    cursor: pointer;
 }
 
 .play p {
-    margin-top: 40px;
-    font-size: 1.8rem;
+    margin: 35px auto 0;
+
+    font-size: clamp(1.125rem, 3vw, 1.375rem);
+    font-weight: 400;
     line-height: 1.5;
+
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 
-/* Respiration douce du cercle */
+/* RESPIRATION DU CERCLE */
 
 @keyframes respiration {
 
@@ -217,9 +196,7 @@ body {
 }
 
 
-/* =========================
-   ÉCRAN FINAL
-   ========================= */
+/* ÉCRAN FINAL */
 
 .fin {
     position: fixed;
@@ -269,9 +246,7 @@ body {
 }
 
 
-/* =========================
-   BOUTEILLE
-   ========================= */
+/* BOUTEILLE */
 
 .bouteille {
     display: block;
@@ -284,9 +259,7 @@ body {
 }
 
 
-/* =========================
-   TEXTE FINAL
-   ========================= */
+/* TEXTE FINAL */
 
 .fin p {
     margin: 0 0 20px;
@@ -299,9 +272,7 @@ body {
 }
 
 
-/* =========================
-   BOUTON FINAL
-   ========================= */
+/* BOUTON FINAL */
 
 .fin button {
     padding: 16px 30px;
@@ -329,9 +300,7 @@ body {
 }
 
 
-/* =========================
-   QUESTIONNAIRE
-   ========================= */
+/* QUESTIONNAIRE */
 
 .questionnaire[hidden] {
     display: none;
@@ -464,15 +433,18 @@ body {
 }
 
 
-/* =========================
-   AFFICHAGE SUR TÉLÉPHONE
-   ========================= */
+/* AFFICHAGE SUR TÉLÉPHONE */
 
 @media (max-width: 600px) {
 
     .phrase {
-        width: 94%;
-        font-size: 3rem;
+        width: calc(100% - 48px);
+        font-size: clamp(1.125rem, 4.5vw, 1.25rem);
+        line-height: 1.5;
+    }
+
+    .phrase:nth-child(3) {
+        font-size: clamp(1.125rem, 4.5vw, 1.25rem);
     }
 
     .moon {
@@ -481,7 +453,8 @@ body {
     }
 
     .play p {
-        font-size: 1.4rem;
+        font-size: 1.125rem;
+        margin-top: 30px;
     }
 
     .fin p {
@@ -512,4 +485,3 @@ body {
     }
 
 }
-
