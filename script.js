@@ -1,66 +1,45 @@
 
-const phrases = document.querySelectorAll(".phrase");
+
+const phrase = document.querySelector(".phrase");
 const lune = document.querySelector(".play");
+const cercle = document.querySelector(".moon");
 const audio = document.querySelector("#audio");
 const fin = document.querySelector(".fin");
 
-let index = 0;
-
 
 // =========================
-// APPARITION DES PHRASES
-// INTRODUCTION PLUS COURTE
+// INTRODUCTION COURTE
 // =========================
 
-function afficherPhrase() {
+phrase.classList.add("visible");
 
-    if (index < phrases.length) {
+setTimeout(() => {
 
-        const phraseActuelle = phrases[index];
+    phrase.classList.remove("visible");
 
-        const duree = index === 0 ? 3000 : 4000;
+    setTimeout(() => {
 
-        phraseActuelle.classList.add("visible");
+        lune.classList.add("visible");
 
-        setTimeout(() => {
+    }, 200);
 
-            phraseActuelle.classList.remove("visible");
-
-            setTimeout(() => {
-
-                index++;
-
-                afficherPhrase();
-
-            }, 400);
-
-        }, duree);
-
-    } else {
-
-        setTimeout(() => {
-
-            lune.classList.add("visible");
-
-        }, 200);
-
-    }
-}
-
-afficherPhrase();
+}, 2500);
 
 
 // =========================
 // DÉMARRAGE DE L'AUDIO
 // UNIQUEMENT SUR LE CERCLE
-// SOURIS + TÉLÉPHONE
 // =========================
 
-lune.addEventListener("pointerup", function (event) {
+cercle.addEventListener("pointerup", function (event) {
 
     event.preventDefault();
 
     if (!lune.classList.contains("visible")) {
+        return;
+    }
+
+    if (!audio.paused) {
         return;
     }
 
@@ -72,9 +51,7 @@ lune.addEventListener("pointerup", function (event) {
 
         lecture.then(function () {
 
-            // =========================
             // COMPTEUR D'ÉCOUTES UMAMI
-            // =========================
 
             if (typeof window.umami !== "undefined") {
 
@@ -161,7 +138,6 @@ formulaireTrace.addEventListener("submit", async function (event) {
     boutonEnvoi.disabled = true;
     boutonEnvoi.textContent = "ENVOI EN COURS…";
 
-    // Supprimer un ancien message éventuel
     const ancienMessage = document.querySelector("#message-formulaire");
 
     if (ancienMessage) {
@@ -191,9 +167,6 @@ formulaireTrace.addEventListener("submit", async function (event) {
             throw new Error("Le témoignage n'a pas pu être envoyé.");
         }
 
-        // Afficher le remerciement seulement après
-        // confirmation de réception par Formspree
-
         formulaireTrace.hidden = true;
 
         const remerciement = document.createElement("div");
@@ -218,7 +191,7 @@ formulaireTrace.addEventListener("submit", async function (event) {
         formulaireTrace.appendChild(message);
 
         boutonEnvoi.disabled = false;
-        boutonEnvoi.textContent = "ENVOYER MA TRACE";
+        boutonEnvoi.textContent = "CONFIER MA RÉPONSE À LA BOUTEILLE";
 
         console.error("Erreur Formspree :", erreur);
 
